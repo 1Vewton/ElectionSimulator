@@ -29,15 +29,9 @@ jobs:
     
     - name: Go Vet
       run: go vet ./...
+
+    - name: Install golangci
+      run: curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.16.0
     
     - name: golangci-lint
-      uses: golangci/golangci-lint-action@v9
-      with:
-        version: v2.14
-    
-    - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v5
-      with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-        slug: 1Vewton/ElectionSimulator
-        files: coverage.txt
+      run: golangci-lint run
