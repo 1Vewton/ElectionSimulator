@@ -1,6 +1,12 @@
 name: Test Workflow
 
-on: [push, pull_request]
+on: 
+  push:
+    pathes:
+      - 'core/**'  
+  pull_request:
+    pathes:
+      - 'core/**
 
 jobs:
   go-test:
@@ -21,19 +27,13 @@ jobs:
         go-version-file: core/go.mod
 
     - name: Download dependencies
-      run: |
-        cd core
-        go mod download
+      run: go mod download
 
     - name: Run tests 
-      run: |
-        cd core
-        go test -v ./... -tags=test -coverpkg=./pkg/...,./internal/... -coverprofile=coverage.txt
+      run: go test -v ./... -tags=test -coverpkg=./pkg/...,./internal/... -coverprofile=coverage.txt
     
     - name: Go Vet
-      run: |
-        cd core 
-        go vet ./...
+      run: go vet ./...
     
     - name: golangci-lint
       uses: golangci/golangci-lint-action@v9
