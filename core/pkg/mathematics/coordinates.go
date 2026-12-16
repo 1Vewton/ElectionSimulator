@@ -36,6 +36,6 @@ func EuclideanDistance(
 	y1 := point1.GetY()
 	y2 := point2.GetY()
 	return math.Sqrt(
-		math.Pow(x2-x1, 2) + math.Pow(y2-y1, 2),
+		((x2 - x1) * (x2 - x1)) + ((y2 - y1) * (y2 - y1)),
 	)
 }
