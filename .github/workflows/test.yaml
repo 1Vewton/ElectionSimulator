@@ -1,23 +1,18 @@
 name: Test Workflow
 
-on: 
-  push:
-    paths:
-      - 'core/**'  
-  pull_request:
-    paths:
-      - 'core/**
+on: [push, pull_request]
 
 jobs:
   go-test:
     runs-on: ubuntu-latest
-
+    defaults:
+      run:
+        working-directory: ./core
     strategy:
       matrix:
         redis-version: [5]
 
     steps:
-
     - name: Checkout code
       uses: actions/checkout@v4
 
