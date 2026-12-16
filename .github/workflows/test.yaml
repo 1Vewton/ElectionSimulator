@@ -15,22 +15,25 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Go to core
-      run: cd core
-
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version-file: go.mod
+        go-version-file: core/go.mod
 
     - name: Download dependencies
-      run: go mod download
+      run: |
+        cd core
+        go mod download
 
     - name: Run tests 
-      run: go test -v ./... -tags=test -coverpkg=./pkg/...,./internal/... -coverprofile=coverage.txt
+      run: |
+        cd core
+        go test -v ./... -tags=test -coverpkg=./pkg/...,./internal/... -coverprofile=coverage.txt
     
     - name: Go Vet
-      run: go vet ./...
+      run: |
+        cd core 
+        go vet ./...
     
     - name: golangci-lint
       uses: golangci/golangci-lint-action@v9
@@ -42,4 +45,4 @@ jobs:
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         slug: 1Vewton/ElectionSimulator
-        files: coverage.txt
+        files: core/coverage.txt
