@@ -2,10 +2,10 @@ name: Test Workflow
 
 on: 
   push:
-    pathes:
+    paths:
       - 'core/**'  
   pull_request:
-    pathes:
+    paths:
       - 'core/**
 
 jobs:
