@@ -1,0 +1,44 @@
+name: Test Workflow
+
+on: [push, pull_request]
+
+jobs:
+  go-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        redis-version: [5]
+
+    steps:
+    - name: Go to core
+      run: cd core
+
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version-file: go.mod
+
+    - name: Download dependencies
+      run: go mod download
+
+    - name: Run tests 
+      run: go test -v ./core/... -tags=test -coverpkg=./pkg/...,./internal/... -coverprofile=coverage.txt
+    
+    - name: Go Vet
+      run: go vet ./...
+    
+    - name: golangci-lint
+      uses: golangci/golangci-lint-action@v9
+      with:
+        version: v2.14
+    
+    - name: Upload coverage reports to Codecov
+      uses: codecov/codecov-action@v5
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        slug: yukumo-group/yukumo-script-core
+        files: coverage.txt
